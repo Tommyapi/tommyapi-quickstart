@@ -5,6 +5,16 @@ One command to point Claude Code and Codex CLI at TommyAPI, an LLM API relay (An
 
 关键词：Claude Code 国内、Claude Code 中转、Anthropic base url、ANTHROPIC_BASE_URL、Codex 配置、Codex CLI 第三方 API、OpenAI 兼容、API 中转、大模型 API 中转站、国内直连、一键配置。
 
+## 用 WorkBuddy 试一张采购单
+
+100 个纸盒，甲报价 9.60 元另加运费，乙 10 元包邮却要买 120 个，丙只报了 9.30 元。丙的运费报到多少，你会改选甲？
+
+[拿两轮练习题和答案](https://tommyapi.com/examples/quote-check/workbuddy-zh.txt?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_case) · [下载比价技能 ZIP](https://tommyapi.com/examples/quote-check/quote-check.zip?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_zip) · [先读技能原文](skills/quote-check/SKILL.md)
+
+可以直接复制练习题。想反复用，在 WorkBuddy 桌面端的「技能」里选「添加技能 → 上传技能」。下载不用注册，也不需要跑下面的安装命令。模型对话按你选的服务计费。
+
+接 TommyAPI 时，Custom 的完整 Endpoint 是 `https://tommyapi.com/v1/chat/completions`。下表中的 `/v1` 是给会拼接路径的客户端用的。部分线路故障时可能切换到 DeepSeek。[看 WorkBuddy 截图和接入步骤](https://tommyapi.com/guides/workbuddy-tommyapi/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_setup)。
+
 ## 一行安装 / Quick install
 
 先到 <https://tommyapi.com/start/> 注册，在 <https://tommyapi.com/console> 的「令牌」页创建 key（形如 `sk-...`）。
@@ -42,7 +52,8 @@ curl -fsSL https://raw.githubusercontent.com/Tommyapi/tommyapi-quickstart/main/i
 | Codex CLI | 脚本自动配置 | `~/.codex/config.toml`（只增改 `model_provider` 与 `[model_providers.tommyapi]`）+ 环境变量 `TOMMYAPI_KEY` |
 | Cursor / Cline / Roo Code | 手动填写（见下） | 脚本不碰它们的私有配置 |
 | Cherry Studio / Open WebUI | 手动填写（见下） | 同上 |
-| 其他任何 OpenAI 兼容客户端 | 手动填写 | Base URL 填 `https://tommyapi.com/v1` |
+| WorkBuddy 桌面版 | 手动填写 | Custom 的完整 Endpoint 见上方比价练习 |
+| 其他使用 Base URL 的 OpenAI 兼容客户端 | 手动填写 | Base URL 填 `https://tommyapi.com/v1` |
 
 ## 配置参数表 / Parameters（2026-11-06 核实）
 
