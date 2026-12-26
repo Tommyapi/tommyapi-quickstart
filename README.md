@@ -15,6 +15,16 @@ One command to point Claude Code and Codex CLI at TommyAPI, an LLM API relay (An
 
 接 TommyAPI 时，Custom 的完整 Endpoint 是 `https://tommyapi.com/v1/chat/completions`。下表中的 `/v1` 是给会拼接路径的客户端用的。部分线路故障时可能切换到 DeepSeek。[看 WorkBuddy 截图和接入步骤](https://tommyapi.com/guides/workbuddy-tommyapi/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_setup)。
 
+## WorkBuddy 能用，换到 OpenCode 该填哪个地址？
+
+WorkBuddy 的 Custom 需要完整地址。OpenCode 会自己拼请求路径，`baseURL` 只填到 `https://tommyapi.com/v1`。用 OpenCode 不用跑下面的安装脚本。
+
+运行 `opencode --version`。2.x 用 `providers`，1.x 用 `provider`。已有配置时，只合并 TommyAPI 那一项，别覆盖其他服务。把 Key 放在启动 OpenCode 的终端环境变量 `TOMMYAPI_API_KEY` 里。
+
+[对照两个版本的写法和常见报错](https://tommyapi.com/docs/opencode/?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_quickstart_oc) · [拿 2.x 文本对话示例](https://tommyapi.com/examples/opencode-2/tommyapi-example.txt?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_quickstart_json)
+
+重启 OpenCode，输入 `/models`，看 TommyAPI 下有没有 Kimi K3。能看到名字只说明列表里有它。发消息会计费，先看[单价](https://tommyapi.com/model/kimi-k3/?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_quickstart_price)。
+
 ## 一行安装 / Quick install
 
 先到 <https://tommyapi.com/start/> 注册，在 <https://tommyapi.com/console> 的「令牌」页创建 key（形如 `sk-...`）。
