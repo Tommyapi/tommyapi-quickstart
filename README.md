@@ -11,11 +11,13 @@ One command to point Claude Code and Codex CLI at TommyAPI, an LLM API relay (An
 
 [下载采购比价表（Excel）](https://tommyapi.com/examples/quote-sheet/quote-compare.xlsx?utm_source=github&utm_medium=referral&utm_campaign=wb_sheet&utm_content=quickstart_sheet)。甲的运费是 80 元，丙要是散卖，运费到 110 元两家打平。把丙的每箱件数 D13 改成 24，就算包邮也得多付 76 元。第二张是空表，能比六家，不用注册。
 
-[拿两轮练习题和答案](https://tommyapi.com/examples/quote-check/workbuddy-zh.txt?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_case) · [下载比价技能 ZIP](https://tommyapi.com/examples/quote-check/quote-check.zip?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_zip) · [先读技能原文](skills/quote-check/SKILL.md)
+[拿两轮练习题和答案](https://tommyapi.com/examples/quote-check/workbuddy-zh.txt?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_case)。把题目复制到对话里就能试，不用装技能。下载不用注册，模型对话按你选的服务计费。
+
+经常要比价，可以[下载比价技能 ZIP](https://tommyapi.com/examples/quote-check/quote-check.zip?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_zip)（[先读技能原文](skills/quote-check/SKILL.md)）。在 WorkBuddy 桌面端点「技能 → 添加技能 → 上传技能」，选 `quote-check.zip`。不用跑下方的安装命令。
 
 拿模拟账单试试：同样 10 道比价题，A 花 0.60 元答对 4 道，B 花 1.20 元全对。[总费不变，A 再答对几道，每份成本才跟 B 一样？](https://tommyapi.com/pricing/task-cost/?utm_source=github&utm_medium=referral&utm_campaign=task_bill&utm_content=quickstart_bill)
 
-[下载中英文题目、答案和离线计算器（ZIP，16 KB）](https://tommyapi.com/examples/quote-ten/tommyapi-quote-ten.zip?utm_source=github&utm_medium=referral&utm_campaign=task_bill&utm_content=quickstart_pack)。先解压，每次只发一道题，别把答案一起发给模型。
+[下载中英文题目、答案和离线计算器（ZIP，16 KB）](https://tommyapi.com/examples/quote-ten/tommyapi-quote-ten.zip?utm_source=github&utm_medium=referral&utm_campaign=task_bill&utm_content=quickstart_pack)。这是练习包，解压看题，不用上传。每次只发一道题，别把答案一起发给模型。
 
 <details>
 <summary>展开 10 道采购题，拿两款模型试试</summary>
@@ -54,8 +56,6 @@ One command to point Claude Code and Codex CLI at TommyAPI, an LLM API relay (An
 </details>
 
 </details>
-
-可以直接复制练习题。想反复用，在 WorkBuddy 桌面端的「技能」里选「添加技能 → 上传技能」。下载不用注册，也不需要跑下面的安装命令。模型对话按你选的服务计费。
 
 接 TommyAPI 时，Custom 的完整 Endpoint 是 `https://tommyapi.com/v1/chat/completions`。下表中的 `/v1` 是给会拼接路径的客户端用的。部分线路故障时可能切换到 DeepSeek。[看 WorkBuddy 截图和接入步骤](https://tommyapi.com/guides/workbuddy-tommyapi/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_setup)。
 
