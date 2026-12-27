@@ -13,6 +13,48 @@ One command to point Claude Code and Codex CLI at TommyAPI, an LLM API relay (An
 
 [拿两轮练习题和答案](https://tommyapi.com/examples/quote-check/workbuddy-zh.txt?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_case) · [下载比价技能 ZIP](https://tommyapi.com/examples/quote-check/quote-check.zip?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_zip) · [先读技能原文](skills/quote-check/SKILL.md)
 
+拿模拟账单试试：同样 10 道比价题，A 花 0.60 元答对 4 道，B 花 1.20 元全对。[总费不变，A 再答对几道，每份成本才跟 B 一样？](https://tommyapi.com/pricing/task-cost/?utm_source=github&utm_medium=referral&utm_campaign=task_bill&utm_content=quickstart_bill)
+
+[下载中英文题目、答案和离线计算器（ZIP，16 KB）](https://tommyapi.com/examples/quote-ten/tommyapi-quote-ten.zip?utm_source=github&utm_medium=referral&utm_campaign=task_bill&utm_content=quickstart_pack)。先解压，每次只发一道题，别把答案一起发给模型。
+
+<details>
+<summary>展开 10 道采购题，拿两款模型试试</summary>
+
+这些报价都是模拟的。每题另开对话，把下面这句话和一道题发给模型，先别给答案。
+
+> 按实际付款总额比较。可以买多，不能少买。除非题里要求拆单，每次只选一家供齐。没特别说明的都按含税人民币算，没提到的费用按零算。不要联系卖家。列出算式，缺条件就说明缺什么。
+
+1. 要 100 个纸盒。甲每个 9.60 元，另收运费 80 元。乙每个 10 元包邮，至少买 120 个。丙每个 9.30 元，运费另报。谁的到手价已知且最低？丙的运费是多少时能和它打平？
+2. 要 100 个纸盒。甲一共收 1,040 元。丙每个 9.30 元包邮，每箱 24 个，只卖整箱。丙要买几箱？两家相差多少？哪家便宜？
+3. 要 86 条线。甲每条 6.80 元，至少买 100 条。乙每条 7.20 元，每单另收运费 45 元。各付多少？
+4. 要 96 本笔记本。单价 5 元，买到 100 本后整单每本都按 4.60 元算。凑到 100 本能省多少？
+5. 要 120 双手套。甲前 100 双每双 3 元，超出部分每双 2.40 元。乙每双 2.85 元。哪家便宜，便宜多少？
+6. 要 75 个杯子。甲只卖整箱，12 个一箱，每箱 48 元，运费每箱 6 元。乙每个 5 元包邮。各付多少？
+7. 小袋要 50 个，大袋要 80 个。甲的单价分别是 2 元和 3 元，乙是 2.30 元和 2.80 元。每家按整单收 40 元运费。分开买能比整单找一家便宜吗？
+8. 货最迟要在第 5 天送到。甲 870 元，第 7 天到，加 55 元可改为第 4 天到。乙 915 元，第 5 天到。满足交期时哪家便宜，差多少？
+9. 同一批货，甲到手价 1,040 元人民币，乙到手价 160 美元。没给汇率，没有换汇手续费。能选出便宜的一家吗？两家打平的汇率是多少？
+10. 要 150 个文件夹。甲每个 3.60 元，20 个一包，只卖整包。乙每个 3.84 元，可以散买。哪家付得少？各买几个？
+
+<details>
+<summary>做完再对答案</summary>
+
+两款模型用同一套题，先定好每题最多重试几次。结论和题目要求的数字都对，才算合格。同一题只记一次，失败和重试产生的 API 费也算。
+
+1. 甲。甲 100 × 9.60 + 80 = 1,040 元，乙 120 × 10 = 1,200 元。丙货款 930 元，运费 110 元时打平。没报运费前不能断定丙最便宜。
+2. 丙要 5 箱，共 120 个，120 × 9.30 = 1,116 元。甲少收 76 元。
+3. 甲 100 × 6.80 = 680 元。乙 86 × 7.20 + 45 = 664.20 元。乙便宜。
+4. 省 20 元。96 × 5 = 480 元，100 × 4.60 = 460 元。
+5. 乙便宜 6 元。甲 100 × 3 + 20 × 2.40 = 348 元，乙 120 × 2.85 = 342 元。
+6. 甲要 7 箱，7 × (48 + 6) = 378 元。乙 75 × 5 = 375 元。乙便宜。
+7. 不能。全给甲 100 + 240 + 40 = 380 元，全给乙 115 + 224 + 40 = 379 元。分开买最低也要 100 + 224 + 80 = 404 元。全给乙。
+8. 乙便宜 10 元。甲要加急，870 + 55 = 925 元，乙 915 元。
+9. 还不能选。1,040 ÷ 160 = 6.50，按 1 美元兑 6.50 元人民币算，两家一样。
+10. 一样。甲买 8 包共 160 个，160 × 3.60 = 576 元。乙买 150 个，150 × 3.84 = 576 元。
+
+</details>
+
+</details>
+
 可以直接复制练习题。想反复用，在 WorkBuddy 桌面端的「技能」里选「添加技能 → 上传技能」。下载不用注册，也不需要跑下面的安装命令。模型对话按你选的服务计费。
 
 接 TommyAPI 时，Custom 的完整 Endpoint 是 `https://tommyapi.com/v1/chat/completions`。下表中的 `/v1` 是给会拼接路径的客户端用的。部分线路故障时可能切换到 DeepSeek。[看 WorkBuddy 截图和接入步骤](https://tommyapi.com/guides/workbuddy-tommyapi/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_setup)。
