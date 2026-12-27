@@ -9,6 +9,8 @@ One command to point Claude Code and Codex CLI at TommyAPI, an LLM API relay (An
 
 100 个纸盒，甲报价 9.60 元另加运费，乙 10 元包邮却要买 120 个，丙只报了 9.30 元。丙的运费报到多少，你会改选甲？
 
+[下载采购比价表（Excel）](https://tommyapi.com/examples/quote-sheet/quote-compare.xlsx?utm_source=github&utm_medium=referral&utm_campaign=wb_sheet&utm_content=quickstart_sheet)。甲的运费是 80 元，丙要是散卖，运费到 110 元两家打平。把丙的每箱件数 D13 改成 24，就算包邮也得多付 76 元。第二张是空表，能比六家，不用注册。
+
 [拿两轮练习题和答案](https://tommyapi.com/examples/quote-check/workbuddy-zh.txt?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_case) · [下载比价技能 ZIP](https://tommyapi.com/examples/quote-check/quote-check.zip?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_zip) · [先读技能原文](skills/quote-check/SKILL.md)
 
 可以直接复制练习题。想反复用，在 WorkBuddy 桌面端的「技能」里选「添加技能 → 上传技能」。下载不用注册，也不需要跑下面的安装命令。模型对话按你选的服务计费。
