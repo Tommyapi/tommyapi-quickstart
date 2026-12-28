@@ -57,17 +57,36 @@ One command to point Claude Code and Codex CLI at TommyAPI, an LLM API relay (An
 
 </details>
 
-接 TommyAPI 时，Custom 的完整 Endpoint 是 `https://tommyapi.com/v1/chat/completions`。下表中的 `/v1` 是给会拼接路径的客户端用的。部分线路故障时可能切换到 DeepSeek。[看 WorkBuddy 截图和接入步骤](https://tommyapi.com/guides/workbuddy-tommyapi/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_setup)。
+WorkBuddy 选 Custom，先看高级配置里的「自定义协议」。打开时它按原地址发送，填 `https://tommyapi.com/v1/chat/completions`。默认关闭时会校验并补全路径。部分线路故障时可能切换到 DeepSeek。[看 WorkBuddy 截图和接入步骤](https://tommyapi.com/guides/workbuddy-tommyapi/?utm_source=github&utm_medium=referral&utm_campaign=wb_reconcile&utm_content=quickstart_setup)。
 
 ## WorkBuddy 能用，换到 OpenCode 该填哪个地址？
 
-WorkBuddy 的 Custom 需要完整地址。OpenCode 会自己拼请求路径，`baseURL` 只填到 `https://tommyapi.com/v1`。用 OpenCode 不用跑下面的安装脚本。
+OpenCode 的 `baseURL` 填 `https://tommyapi.com/v1`。如果把上面的完整地址搬过来，末尾会多一段 `/chat/completions`。用 OpenCode 不用跑下面的安装脚本。
 
 运行 `opencode --version`。2.x 用 `providers`，1.x 用 `provider`。已有配置时，只合并 TommyAPI 那一项，别覆盖其他服务。把 Key 放在启动 OpenCode 的终端环境变量 `TOMMYAPI_API_KEY` 里。
 
 [对照两个版本的写法和常见报错](https://tommyapi.com/docs/opencode/?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_quickstart_oc) · [拿 2.x 文本对话示例](https://tommyapi.com/examples/opencode-2/tommyapi-example.txt?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_quickstart_json)
 
 重启 OpenCode，输入 `/models`，看 TommyAPI 下有没有 Kimi K3。能看到名字只说明列表里有它。发消息会计费，先看[单价](https://tommyapi.com/model/kimi-k3/?utm_source=github&utm_medium=referral&utm_campaign=ta_dec27&utm_content=gh_quickstart_price)。
+
+<details>
+<summary>已经能选 Kimi K3，为什么一发消息就报错？</summary>
+
+我们用 OpenCode 2.6.7 在断网的 Linux 容器里跑了上面的示例。只运行 `opencode models --standalone`，没设 Key 也能列出 `tommyapi/kimi-k3`。
+
+再把服务器换成本地模拟服务，看它实际收到什么：
+
+| 设置 | 本地收到的请求 |
+| --- | --- |
+| 地址填到 `/v1`，用示例里的变量名 | `POST /v1/chat/completions`，带测试标记 |
+| 地址填到 `/v1/chat/completions` | `POST /v1/chat/completions/chat/completions` |
+| 只设了下方安装脚本用的 `TOMMYAPI_KEY` | 路径对了，但没有 `Authorization` 请求头 |
+
+遇到 404，先查路径有没有接两遍。遇到 401，先查启动 OpenCode 的终端里是否设置了 `TOMMYAPI_API_KEY`。它比脚本用的名字多了 `_API`。排错时别把 Key 发出来。
+
+测试用的是假值和固定回复，没请求真实模型。它只能说明这个版本怎样拼地址、读取变量。
+
+</details>
 
 ## 一行安装 / Quick install
 
