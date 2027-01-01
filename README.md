@@ -3,7 +3,7 @@
 **一条命令把 Claude Code / Codex CLI 配到 TommyAPI（大模型 API 中转站），Cursor / Cline / Cherry Studio 等 OpenAI 兼容客户端附带填写指引。**
 One command to point Claude Code and Codex CLI at TommyAPI, an LLM API relay (Anthropic base url + OpenAI-compatible endpoint). Setup notes for Cursor, Cline, Roo Code, Cherry Studio and Open WebUI included.
 
-关键词：Claude Code 国内、Claude Code 中转、Anthropic base url、ANTHROPIC_BASE_URL、Codex 配置、Codex CLI 第三方 API、OpenAI 兼容、API 中转、大模型 API 中转站、国内直连、一键配置。
+[先算一条消息多少钱](https://tommyapi.com/start/workbuddy/?utm_source=github&utm_medium=referral&utm_campaign=first_call&utm_content=quickstart_cost#fees)，改输入、输出和预算，不用登录，也不用填 Key。新账号没有赠送额度。实际发消息可能扣费。 [401 或 403 排查](#401-和-403-怎么查)
 
 ## 用 WorkBuddy 试一张采购单
 
@@ -87,6 +87,21 @@ OpenCode 的 `baseURL` 填 `https://tommyapi.com/v1`。如果把上面的完整�
 测试用的是假值和固定回复，没请求真实模型。它只能说明这个版本怎样拼地址、读取变量。
 
 </details>
+
+401 和 403 怎么查？
+------------------
+
+401：刚换过 Key？检查启动工具的终端。安装脚本读 `TOMMYAPI_KEY`，上面的 OpenCode 示例读 `TOMMYAPI_API_KEY`。再看地址有没有多拼一段 `/v1`。别把密钥或请求头贴出来。
+
+403：暂停自动重试。付过款先核对订单，别重复付。再看报错文字：
+
+| 提示 | 先查这里 |
+| --- | --- |
+| 用户额度不足 | 账户余额够不够这次请求。长对话可以另开短会话，重试可能扣费。 |
+| 令牌额度不足 | 这个 Key 的单独限额。账户有余额也可能碰到上限。 |
+| 没提额度 | 模型名和访问权限。求助时只发时间、型号、接口路径和打码后的报错。 |
+
+[按报错打开对应的查询入口](https://tommyapi.com/support/?utm_source=github&utm_medium=referral&utm_campaign=first_call&utm_content=quickstart_help#error-403)。查余额和令牌要登录。
 
 ## 一行安装 / Quick install
 
